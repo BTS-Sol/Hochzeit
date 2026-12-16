@@ -22,7 +22,7 @@ Beides in **`js/main.js`**, ganz oben im Block `EUER HOCHZEITS-SETUP`:
 ```js
 beginn:    '2027-07-01T15:00',    // JJJJ-MM-TT + T + HH:MM
 ende:      '2027-07-02T02:00',    // Ende, auch für den Kalendereintrag
-rsvpFrist: '2027-04-01',          // JJJJ-MM-TT
+rsvpFrist: '2027-03-01',          // JJJJ-MM-TT
 ```
 
 Das Datum steht nur hier. Von dort aus füllt es gleichzeitig das Deckblatt,
@@ -101,25 +101,15 @@ Spalte. Verfügbare Symbole — gezeichnet und ganz oben in `index.html` abgeleg
 
 ### Menü
 
-Noch offen. Im Abschnitt `<section id="essen">` den Block
-`<div class="pending"> … </div>` löschen und ersetzen durch:
+Steht als Fließtext im Abschnitt `<section id="essen">`. Für eine Aufzählung
+gibt es die fertige Klasse `menu`:
 
 ```html
 <ul class="menu">
-  <li>Frische Sommersalate &amp; Antipasti</li>
-  <li>Vegetarische Spezialitäten</li>
+  <li>Hummus &amp; Tzaziki</li>
+  <li>Kalbsgeschnetzeltes</li>
 </ul>
 ```
-
-### Noch offene Angaben
-
-Zwei Stellen warten noch auf Inhalt und sind im Quelltext als
-`<span class="platzhalter">` markiert — kursiv mit gestricheltem Unterstrich,
-damit man sie auf der Seite sofort sieht:
-
-- **Hotel** unter „Gut zu wissen": `(Name folgt)`. Direkt darüber steht im
-  HTML-Kommentar, was genau zu ersetzen ist.
-- **Menü**, siehe oben.
 
 ### Dresscode
 
@@ -135,15 +125,26 @@ fünf Farben sehen am besten aus, danach wird die Reihe auf dem Handy unruhig.
 
 ### Musikwünsche
 
-Die Playlist steht an zwei Stellen in `<section id="musik">`: einmal im
-`<iframe src="...">` und einmal im Button darunter. Bei einer anderen Playlist
-beide Adressen austauschen — im `iframe` muss `/embed/` in der Adresse bleiben,
-und `&amp;theme=0` sorgt für das ruhige Dunkelgrau statt der grellen Cover-Farbe.
+Eingebettet ist ein EduPad — ein gemeinsames Blatt, in das jeder ohne Konto
+schreiben kann. Die Adresse steht zweimal in `<section id="musik">`: im
+`<iframe src="…">` und im Knopf darunter.
 
-> **Damit Gäste wirklich Lieder eintragen können**, muss die Playlist in Spotify
-> auf **gemeinsam/kollaborativ** stehen (in Spotify: Playlist → ⋯ → „Gemeinsame
-> Playlist“). Sonst können sie sie nur anhören. Zum Eintragen brauchen Gäste
-> außerdem ein eigenes Spotify-Konto; das geht auch mit dem kostenlosen.
+> **Zwei Dinge zu EduPad.** Das Blatt zeigt im Rahmen die Spenden- und
+> Hinweisbanner des Betreibers — daran lässt sich von außen nichts ändern.
+> Und laut dem gelben Banner löscht EduPad Pads ab April 2027 automatisch
+> nach einem halben Jahr. Sichert die Wünsche also rechtzeitig, oder legt das
+> Pad erst im Frühjahr 2027 neu an.
+
+### WhatsApp-Nummern
+
+Stehen in `js/main.js` im Setup-Block unter `whatsapp`, international ohne
+Plus und ohne Leerzeichen (aus `0173 7622433` wird `491737622433`). Die Knöpfe
+im Zusage-Abschnitt baut das Skript daraus. Eine leere Liste `[]` blendet sie
+aus.
+
+> Die Nummern stehen damit öffentlich im Quelltext und können von
+> Werbe-Robotern eingesammelt werden. Wer das nicht möchte, nimmt stattdessen
+> ein Formular oder eine Wegwerf-Adresse.
 
 ## Bilder tauschen
 

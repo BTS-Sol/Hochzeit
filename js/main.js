@@ -26,7 +26,15 @@
     // ── Zusagen ──────────────────────────────────────────────
     // Rückmeldefrist. Format wie oben, nur ohne Uhrzeit: 'JJJJ-MM-TT'
     // Bleibt sie null, steht im Text „rechtzeitig“ statt eines Datums.
-    rsvpFrist: '2027-04-01',
+    rsvpFrist: '2027-03-01',
+
+    // WhatsApp-Knöpfe im Zusage-Abschnitt. Nummern international,
+    // ohne Plus und ohne Leerzeichen: aus 0173 7622433 wird 491737622433.
+    // Leere Liste [] blendet die Knöpfe aus.
+    whatsapp: [
+      { name: 'Isabelle', nummer: '491737622433'  },
+      { name: 'Yannis',   nummer: '4915226381439' }
+    ],
 
     // ── Ort ──────────────────────────────────────────────────
     ortName:    'Lavenda am See',
@@ -354,6 +362,37 @@
   }
 
 
+  /* ─────────────── WhatsApp-Knöpfe ─────────────── */
+
+  function setzeWhatsapp() {
+    var reihe = $('.js-wa-buttons');
+    if (!reihe) return;
+
+    var leute = SETUP.whatsapp || [];
+    if (!leute.length) { reihe.hidden = true; return; }
+
+    var tag = beginn
+      ? beginn.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '';
+
+    leute.forEach(function (person) {
+      var nummer = String(person.nummer).replace(/[^0-9]/g, '');
+      if (!nummer) return;
+
+      var gruss = 'Hallo ' + person.name + '! Wegen eurer Hochzeit'
+                + (tag ? ' am ' + tag : '') + ':';
+
+      var a = document.createElement('a');
+      a.className = 'btn btn-solid';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.href = 'https://wa.me/' + nummer + '?text=' + encodeURIComponent(gruss);
+      a.textContent = person.name + ' schreiben';
+      reihe.appendChild(a);
+    });
+  }
+
+
   /* ─────────────── Einblenden beim Scrollen ─────────────── */
 
   var reveals = $$('.reveal');
@@ -429,6 +468,7 @@
   setzeDatum();
   starteCountdown();
   setzeRsvp();
+  setzeWhatsapp();
   pruefeReveal();
   pruefeDirektlink();
 
