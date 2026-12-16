@@ -278,7 +278,7 @@
       'BEGIN:VALARM',
       'TRIGGER:-P1D',
       'ACTION:DISPLAY',
-      'DESCRIPTION:' + icsEscape(SETUP.titel + ' — morgen!'),
+      'DESCRIPTION:' + icsEscape(SETUP.titel + ' ist morgen!'),
       'END:VALARM',
       'END:VEVENT',
       'END:VCALENDAR'
@@ -311,7 +311,7 @@
     btnShare.addEventListener('click', function () {
       var daten = {
         title: SETUP.titel,
-        text: 'Isabelle & Yannis heiraten — hier sind alle Infos:',
+        text: 'Isabelle & Yannis heiraten. Hier sind alle Infos:',
         url: window.location.href
       };
 

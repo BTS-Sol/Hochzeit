@@ -1,7 +1,7 @@
 # Hochzeit Isabelle & Yannis
 
 Die Einladungs-Website zu unserer Hochzeit im **Lavenda am See**, Berlin.
-Statische Seite ohne Baukasten und ohne Server — einfach `index.html` öffnen.
+Statische Seite ohne Baukasten und ohne Server. Einfach `index.html` öffnen.
 
 ```
 index.html          die ganze Seite (Inhalt & Texte)
@@ -26,7 +26,7 @@ rsvpFrist: '2027-03-01',          // JJJJ-MM-TT
 ```
 
 Das Datum steht nur hier. Von dort aus füllt es gleichzeitig das Deckblatt,
-den Kopfbereich, den Countdown, den Kalendereintrag und den Fuß — eine
+den Kopfbereich, den Countdown, den Kalendereintrag und den Fuß. Eine
 Änderung genügt also.
 
 Ist `rsvpFrist` auf `null`, heißt es im Zusage-Abschnitt „rechtzeitig“ statt
@@ -56,13 +56,13 @@ zu nehmen. Für Änderungen an `index.html` selbst ist das nicht nötig.
 
 In **`index.html`** stehen drei Platzhalter mit `example.github.io`
 (`og:url`, `og:image`, `canonical`). Nach dem Veröffentlichen auf die echte
-Adresse ändern — davon hängt das Vorschaubild in WhatsApp ab.
+Adresse ändern. Davon hängt das Vorschaubild in WhatsApp ab.
 
 ### 4. Texte gegenlesen
 
 Der Abschnitt **„Gut zu wissen“** in `index.html` ist von mir vorformuliert:
 Kleidung, Geschenke, Fotos, Übernachtung, Reden. Inhaltlich plausibel, aber
-nicht mit euch abgestimmt — bitte einmal durchgehen und anpassen.
+nicht mit euch abgestimmt. Bitte einmal durchgehen und anpassen.
 
 ---
 
@@ -85,7 +85,7 @@ Eine Zeile sieht so aus:
 
 Zum Ergänzen einen `<li>`-Block kopieren und Zeit, Text und Symbolnamen ändern.
 Links und rechts wechseln sich von allein ab, auf dem Handy wird daraus eine
-Spalte. Verfügbare Symbole — gezeichnet und ganz oben in `index.html` abgelegt:
+Spalte. Verfügbare Symbole, gezeichnet und ganz oben in `index.html` abgelegt:
 
 | Name | zeigt |
 |------|-------|
@@ -113,7 +113,7 @@ gibt es die fertige Klasse `menu`:
 
 ### Dresscode
 
-Im Abschnitt `<section id="dresscode">`. Die Farbpunkte sind reines CSS — Farbe
+Im Abschnitt `<section id="dresscode">`. Die Farbpunkte sind reines CSS, Farbe
 und Name stehen direkt beieinander:
 
 ```html
@@ -125,12 +125,13 @@ fünf Farben sehen am besten aus, danach wird die Reihe auf dem Handy unruhig.
 
 ### Musikwünsche
 
-Eingebettet ist ein EduPad — ein gemeinsames Blatt, in das jeder ohne Konto
+Eingebettet ist ein EduPad, ein gemeinsames Blatt, in das jeder ohne Konto
 schreiben kann. Die Adresse steht zweimal in `<section id="musik">`: im
 `<iframe src="…">` und im Knopf darunter.
 
 > **Zwei Dinge zu EduPad.** Das Blatt zeigt im Rahmen die Spenden- und
-> Hinweisbanner des Betreibers — daran lässt sich von außen nichts ändern.
+> Hinweisbanner des Betreibers. Von außen lässt sich daran nichts ändern,
+> deshalb schneidet `.pad` in `css/style.css` sie am Rahmenrand ab.
 > Und laut dem gelben Banner löscht EduPad Pads ab April 2027 automatisch
 > nach einem halben Jahr. Sichert die Wünsche also rechtzeitig, oder legt das
 > Pad erst im Frühjahr 2027 neu an.
@@ -159,7 +160,7 @@ zusammen in einem `<picture>`:
 </picture>
 ```
 
-Der Browser nimmt die erste Fassung, die er versteht — ohne JavaScript, ohne
+Der Browser nimmt die erste Fassung, die er versteht, ohne JavaScript und ohne
 Umweg. Es gibt zwei solche Stellen: `lavenda1` ist das Deckblatt, `lavenda2`
 das Bild im Abschnitt „Willkommen".
 
@@ -170,20 +171,20 @@ python -c "from PIL import Image; b=Image.open('neu.png').convert('RGB'); b.save
 ```
 
 Dann im `<picture>` beide Dateinamen eintragen und `width`/`height` auf die
-echten Maße setzen — die verhindern, dass die Seite beim Laden springt.
+echten Maße setzen. Die verhindern, dass die Seite beim Laden springt.
 
 > Die unkomprimierten Originale liegen in `archiv/` und gehören nicht ins
-> Repository. Aus den beiden PNG mit zusammen 737 KB wurden 200 KB in WebP —
+> Repository. Aus den beiden PNG mit zusammen 737 KB wurden 200 KB in WebP.
 > auf dem Handy im Mobilfunknetz macht das den Unterschied zwischen „ist sofort
 > da" und „baut sich auf".
 
 Wenn ihr das Deckblatt tauscht, denkt auch an `og:image` im Kopf von
-`index.html` — das ist das Vorschaubild beim Teilen und sollte auf die
+`index.html`. Das ist das Vorschaubild beim Teilen und sollte auf die
 `.jpg`-Fassung zeigen, nicht auf `.webp`.
 
 ## Veröffentlichen mit GitHub Pages
 
-Das Repository ist bereits angelegt — nicht hier, sondern unter
+Das Repository ist bereits angelegt, nicht hier, sondern unter
 `C:/Users/yanni/Projekte/hochzeit-website`. Grund: Dieser Ordner liegt in Google Drive, und Drive
 synchronisiert auch den versteckten `.git`-Ordner. Dabei schreibt es mitten in
 laufende Git-Vorgänge und beschädigt Repositories regelmäßig.
@@ -192,7 +193,7 @@ Sicherung.
 
 Es fehlen nur noch drei Schritte:
 
-**1.** Auf github.com ein neues, leeres Repository anlegen — ohne Haken bei
+**1.** Auf github.com ein neues, leeres Repository anlegen, ohne Haken bei
 „Add a README file", sonst gibt es beim ersten Push einen Konflikt.
 
 **2.** Verbinden und hochladen (bereits erledigt):
@@ -210,7 +211,7 @@ branch` wählen, Branch `main`, Ordner `/ (root)`. Nach etwa einer Minute liegt
 die Seite unter `https://bts-sol.github.io/Hochzeit/`.
 
 Danach die drei `example.github.io`-Platzhalter in `index.html` auf diese
-Adresse ändern und erneut hochladen — davon hängt das Vorschaubild beim Teilen
+Adresse ändern und erneut hochladen. Davon hängt das Vorschaubild beim Teilen
 ab.
 
 > Ein öffentliches Repository ist für alle lesbar, auch die Adresse der
@@ -241,7 +242,7 @@ GitHub Pages baut die Seite danach von allein neu.
   überspringt es und springt direkt zum Abschnitt.
 - **Countdown** bis zum Fest, der am Tag selbst auf „Heute ist es so weit“
   umschaltet und danach auf einen Dankessatz.
-- **Kalender-Button**, der eine `.ics`-Datei erzeugt — mit Zeitzone
+- **Kalender-Button**, der eine `.ics`-Datei erzeugt, mit Zeitzone
   Europe/Berlin und einer Erinnerung einen Tag vorher.
 - **Lavendelzweig** als Trenner unter jeder Überschrift, direkt als SVG im
   Stylesheet. Farben ändern sich über `--gold` und `--lavender` in `:root`.
