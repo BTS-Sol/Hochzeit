@@ -36,6 +36,11 @@
       { name: 'Yannis',   nummer: '4915226381439' }
     ],
 
+    // ── Musikwünsche ─────────────────────────────────────────
+    // Gemeinsames Blatt bei EduPad. Die Seite liest die Wünsche daraus
+    // und zeigt sie an; eingetragen wird im Pad selbst.
+    padUrl: 'https://edupad.ch/p/HochzeitMusik',
+
     // ── Ort ──────────────────────────────────────────────────
     ortName:    'Lavenda am See',
     ortAdresse: 'Neue Kreisstraße 50, 14109 Berlin',
@@ -393,6 +398,50 @@
   }
 
 
+  /* ─────────────── Musikwünsche aus dem Pad ─────────────── */
+
+  function ladeWunschliste() {
+    var kasten = $('#wunschliste');
+    if (!kasten || !SETUP.padUrl || !window.fetch) return;
+
+    var liste = kasten.querySelector('.wunsch-eintraege');
+    if (!liste) return;
+
+    fetch(SETUP.padUrl.replace(/\/+$/, '') + '/export/txt', { cache: 'no-store' })
+      .then(function (antwort) {
+        if (!antwort.ok) throw new Error(antwort.status);
+        return antwort.text();
+      })
+      .then(function (text) {
+        var zeilen = text.split('\n')
+          .map(function (z) {
+            // Aufzählungszeichen abschneiden, die Gäste selbst tippen
+            return z.trim().replace(/^[-*\u2022\u00b7]+\s*/, '').trim();
+          })
+          // Leere und reine Platzhalterzeilen weglassen
+          .filter(function (z) { return z.length > 1; });
+
+        if (!zeilen.length) return;
+
+        zeilen.forEach(function (zeile) {
+          var li = document.createElement('li');
+          // Eine Zeile mit Doppelpunkt am Ende ist eine Zwischenüberschrift
+          if (zeile.charAt(zeile.length - 1) === ':') {
+            li.className = 'wunsch-kopf';
+            zeile = zeile.slice(0, -1);
+          }
+          li.textContent = zeile;
+          liste.appendChild(li);
+        });
+
+        kasten.hidden = false;
+      })
+      .catch(function () {
+        // Pad nicht erreichbar oder Abruf gedrosselt: der Knopf genügt
+      });
+  }
+
+
   /* ─────────────── Einblenden beim Scrollen ─────────────── */
 
   var reveals = $$('.reveal');
@@ -469,6 +518,7 @@
   starteCountdown();
   setzeRsvp();
   setzeWhatsapp();
+  ladeWunschliste();
   pruefeReveal();
   pruefeDirektlink();
 

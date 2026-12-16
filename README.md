@@ -125,16 +125,23 @@ fünf Farben sehen am besten aus, danach wird die Reihe auf dem Handy unruhig.
 
 ### Musikwünsche
 
-Eingebettet ist ein EduPad, ein gemeinsames Blatt, in das jeder ohne Konto
-schreiben kann. Die Adresse steht zweimal in `<section id="musik">`: im
-`<iframe src="…">` und im Knopf darunter.
+Die Wünsche stehen in einem EduPad, einem gemeinsamen Blatt, in das jeder ohne
+Konto schreiben kann. Die Adresse steht an zwei Stellen: als `padUrl` im
+Setup-Block von `js/main.js` und im Knopf „Wunsch eintragen" in `index.html`.
 
-> **Zwei Dinge zu EduPad.** Das Blatt zeigt im Rahmen die Spenden- und
-> Hinweisbanner des Betreibers. Von außen lässt sich daran nichts ändern,
-> deshalb schneidet `.pad` in `css/style.css` sie am Rahmenrand ab.
-> Und laut dem gelben Banner löscht EduPad Pads ab April 2027 automatisch
-> nach einem halben Jahr. Sichert die Wünsche also rechtzeitig, oder legt das
-> Pad erst im Frühjahr 2027 neu an.
+Die Seite bettet das Pad **nicht** als Rahmen ein, sondern liest den Inhalt über
+`padUrl + /export/txt` und zeigt ihn als Liste. Grund: Safari blockiert auf dem
+iPhone den Speicherzugriff für fremde Inhalte in einem Rahmen, EduPad bekommt
+seine Einstellungen nicht und bricht mit einer Fehlermeldung ab. Über den Knopf
+öffnet das Pad in eigenem Fenster und funktioniert dort einwandfrei.
+
+Beim Einlesen werden führende Spiegelstriche entfernt und leere Zeilen
+übersprungen. Eine Zeile, die auf einen Doppelpunkt endet, wird als
+Zwischenüberschrift dargestellt. Ist das Pad nicht erreichbar oder der Abruf
+gedrosselt, bleibt die Liste einfach aus und nur der Knopf steht da.
+
+> EduPad löscht Pads ab April 2027 automatisch nach einem halben Jahr. Sichert
+> die Wünsche rechtzeitig oder legt das Pad im Frühjahr 2027 neu an.
 
 ### WhatsApp-Nummern
 

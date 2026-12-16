@@ -699,35 +699,50 @@ a:hover { color: var(--gold); }
   color: var(--ink);
 }
 
-/*
-  EduPad blendet oben zwei eigene Hinweisbanner ein (Spendenaufruf und
-  Nutzungsbedingungen). Fremde Inhalte im Rahmen lassen sich nicht von
-  aussen gestalten, deshalb schieben wir den Rahmen um genau die Hoehe
-  dieser Banner nach oben und schneiden sie am Rahmenrand ab.
-  Die Hoehe haengt von der Breite ab, weil der Text unterschiedlich
-  umbricht; gemessen bei 664 px, 448 px und 303 px Rahmenbreite.
-  Wenn EduPad die Banner aendert, hier nachmessen.
-*/
-.pad {
-  --banner: 95px;
-  position: relative;
-  margin: 30px 0 0;
-  height: 420px;
+/* ═══════════════ Wunschliste aus dem Pad ═══════════════ */
+
+.wunschliste {
+  margin: 30px auto 0;
+  max-width: 520px;
+  padding: 28px 30px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(170deg, #fffdf9 0%, #fdf9f1 100%);
 }
 
-.pad iframe {
-  position: absolute;
-  left: 0;
-  top: calc(var(--banner) * -1);
-  display: block;
-  width: 100%;
-  height: calc(100% + var(--banner));
-  border: 0;
+.wunsch-titel {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.wunsch-eintraege {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.wunsch-eintraege li {
+  padding: 11px 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--line);
+}
+
+.wunsch-eintraege li:last-child { border-bottom: none; }
+
+.wunsch-eintraege .wunsch-kopf {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: none;
+  padding-bottom: 2px;
 }
 
 
@@ -981,11 +996,7 @@ a:hover { color: var(--gold); }
   .swatches li { font-size: .6rem; letter-spacing: .02em; }
   .swatch { width: 46px; height: 46px; margin-bottom: 9px; }
   .hinweis { padding: 18px 18px; }
-  .pad { height: 380px; --banner: 115px; }
-}
-
-@media (max-width: 520px) {
-  .pad { --banner: 150px; }
+  .wunschliste { padding: 22px 20px; }
 }
 
 @media (max-width: 380px) {
@@ -1010,7 +1021,7 @@ a:hover { color: var(--gold); }
 
 @media print {
   body { background: #fff; }
-  #gate, .nav, .to-top, .btn-row, #countdown, .pad { display: none !important; }
+  #gate, .nav, .to-top, .btn-row, #countdown { display: none !important; }
   #main { display: block !important; opacity: 1 !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .section {

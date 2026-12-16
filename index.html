@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Great+Vibes&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=9">
 
 <noscript>
   <!-- Ohne JavaScript: Deckblatt überspringen, Inhalt sofort zeigen -->
@@ -354,21 +354,27 @@
 
       <p class="hinweis">
         <strong>So geht's.</strong>
-        Schreibt euren Wunsch direkt in das Feld unten, ohne Konto und ohne
-        Anmeldung. Alle schreiben in dasselbe Blatt, ihr seht also auch, was die
-        anderen schon eingetragen haben.
+        Tippt unten auf „Wunsch eintragen". Das öffnet unser gemeinsames Blatt
+        in einem eigenen Fenster, ohne Konto und ohne Anmeldung. Alle schreiben
+        in dasselbe Blatt, ihr seht also auch, was die anderen schon notiert
+        haben.
       </p>
 
-      <div class="pad">
-        <iframe
-          src="https://edupad.ch/p/HochzeitMusik?showControls=false&amp;showChat=false&amp;showLineNumbers=false&amp;useMonospaceFont=false"
-          title="Unsere Musikwünsche: gemeinsames Blatt zum Eintragen"
-          loading="lazy"></iframe>
+      <!--
+        Die Wünsche werden beim Laden aus dem Pad geholt und hier eingesetzt
+        (siehe ladeWunschliste in js/main.js). Das Pad selbst ist bewusst nicht
+        als Rahmen eingebettet: Safari blockiert auf dem iPhone den Speicher
+        für fremde Inhalte im Rahmen, und EduPad stürzt dann mit einer
+        Fehlermeldung ab.
+      -->
+      <div class="wunschliste" id="wunschliste" hidden>
+        <p class="wunsch-titel">Bisher auf der Liste</p>
+        <ul class="wunsch-eintraege"></ul>
       </div>
 
       <p class="btn-row">
-        <a class="btn" target="_blank" rel="noopener"
-           href="https://edupad.ch/p/HochzeitMusik">In eigenem Fenster öffnen</a>
+        <a class="btn btn-solid" target="_blank" rel="noopener"
+           href="https://edupad.ch/p/HochzeitMusik">Wunsch eintragen</a>
       </p>
 
     </section>
@@ -513,6 +519,6 @@
 
 </main>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
